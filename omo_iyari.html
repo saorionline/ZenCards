@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omo iyari</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #ede0f0;
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .card-wrapper {
+    width: 540px;
+    height: 960px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, #f5d6f5 0%, #e8d4f5 25%, #d6e8f5 55%, #c8e4f8 75%, #e0d4f8 100%);
+  }
+
+  /* Floating shapes */
+  .shape { position: absolute; }
+
+  .s1 {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: linear-gradient(135deg, #b8d8f8, #a0c5f0);
+    top: -30px; left: -30px; opacity: 0.65;
+  }
+  .s2 {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #e8a8e8, #d080d8);
+    top: 20px; right: 60px; opacity: 0.6;
+  }
+  .s3 {
+    width: 0; height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-bottom: 86px solid #c8a8e8;
+    opacity: 0.45;
+    top: 260px; right: -10px;
+    transform: rotate(18deg);
+  }
+  .s4 {
+    width: 0; height: 0;
+    border-left: 38px solid transparent;
+    border-right: 38px solid transparent;
+    border-bottom: 66px solid #9ab5e8;
+    opacity: 0.4;
+    top: 180px; left: -10px;
+    transform: rotate(-12deg);
+  }
+  .s5 {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #c0a0e8, #a878d0);
+    top: 380px; right: 28px;
+    transform: rotate(28deg); opacity: 0.5;
+  }
+  .s6 {
+    width: 45px; height: 45px; border-radius: 50%;
+    background: linear-gradient(135deg, #90c8e8, #70b0e0);
+    top: 130px; right: 20px; opacity: 0.4;
+  }
+
+  /* Decorative arc */
+  .arc {
+    position: absolute;
+    width: 80px; height: 80px;
+    border: 3.5px solid transparent;
+    border-top-color: #88d0c8;
+    border-right-color: #78c0a0;
+    border-radius: 50%;
+    top: 60px; left: 50%;
+    transform: translateX(-50%) translateX(70px) rotate(-25deg);
+    opacity: 0.65;
+  }
+
+  /* Content layout */
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 42px 22px;
+    z-index: 10;
+    text-align: center;
+  }
+
+  .divider {
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(180,130,220,0.3), transparent);
+    margin: 12px 0;
+  }
+
+  /* Main quote area */
+  .quote-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .lang-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .quote-text-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    color: #4a2a70;
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+    text-align: center;
+  }
+
+  .quote-text-es {
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    font-weight: 600;
+    color: #6a3a90;
+    line-height: 1.55;
+    letter-spacing: 0.2px;
+    text-align: center;
+  }
+
+  .quote-highlight {
+    color: #9858c0;
+  }
+
+  /* Top section with face */
+  .top-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  /* Animated face */
+  .face-wrap {
+    width: 140px;
+    height: 140px;
+    animation: breathe 3s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes breathe {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.10); }
+    100% { transform: scale(1); }
+  }
+
+  .word-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+    font-weight: 700;
+    color: rgba(110, 60, 155, 0.75);
+    letter-spacing: 2.5px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="card-wrapper">
+  <div class="bg"></div>
+
+  <div class="shape s1"></div>
+  <div class="shape s2"></div>
+  <div class="shape s3"></div>
+  <div class="shape s4"></div>
+  <div class="shape s5"></div>
+  <div class="shape s6"></div>
+  <div class="arc"></div>
+
+  <div class="content">
+
+    <!-- Top: animated face + word -->
+    <div class="top-section">
+
+      <div class="face-wrap">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <defs>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <circle cx="50" cy="50" r="48" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="50" cy="50" r="43" fill="rgba(255,255,255,0.2)"/>
+          <circle cx="50" cy="50" r="38" fill="rgba(255,255,255,0.32)"/>
+          <circle cx="50" cy="50" r="32" fill="white" filter="url(#glow)"/>
+          <path d="M36,46 Q40.5,41.5 45,46" stroke="#2a2a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M55,46 Q59.5,41.5 64,46" stroke="#2a2a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M42,56 Q50,62 58,56" stroke="#2a2a2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="word-label">Omo iyari</div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="quote-area">
+
+      <!-- English -->
+      <div class="lang-block">
+        <div class="quote-text-en">
+          "Stay alert even after<br>
+          the action is finished.<br>
+          <span class="quote-highlight">Most mistakes happen<br>
+          when people relax early."</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Spanish -->
+      <div class="lang-block">
+        <div class="quote-text-es">
+          "Permanece alerta incluso<br>
+          después de que la acción<br>
+          haya terminado.<br>
+          <span class="quote-highlight">La mayoría de los errores<br>
+          ocurren cuando uno<br>
+          se relaja demasiado pronto."</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
